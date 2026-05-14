@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  width:100%;
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  overflow:hidden;
+
+  background:
+    radial-gradient(circle at top left,#2563eb,transparent 25%),
+    radial-gradient(circle at bottom right,#7c3aed,transparent 25%),
+    #0f172a;
+}
+
+/* floating blurred circles */
+
+body::before,
+body::after{
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  filter:blur(90px);
+  z-index:-1;
+}
+
+body::before{
+  width:300px;
+  height:300px;
+  background:#2563eb;
+  top:-100px;
+  left:-100px;
+}
+
+body::after{
+  width:350px;
+  height:350px;
+  background:#7c3aed;
+  bottom:-120px;
+  right:-120px;
+}
+
+.join-container{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.join-box{
+  width:420px;
+
+  padding:45px 35px;
+
+  border-radius:28px;
+
+  background:rgba(255,255,255,0.08);
+
+  border:1px solid rgba(255,255,255,0.12);
+
+  backdrop-filter:blur(18px);
+
+  -webkit-backdrop-filter:blur(18px);
+
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.35),
+    inset 0 0 1px rgba(255,255,255,0.2);
+
+  position:relative;
+}
+
+.logo{
+  width:85px;
+  height:85px;
+
+  margin:0 auto 25px;
+
+  border-radius:24px;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  font-size:34px;
+  font-weight:700;
+
+  color:white;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(37,99,235,0.9),
+      rgba(124,58,237,0.9)
+    );
+
+  box-shadow:
+    0 10px 30px rgba(37,99,235,0.4);
+}
+
+.join-box h1{
+  text-align:center;
+  color:white;
+  font-size:38px;
+  font-weight:600;
+  letter-spacing:1px;
+}
+
+.subtitle{
+  text-align:center;
+  color:#cbd5e1;
+  font-size:15px;
+  margin-top:10px;
+  margin-bottom:35px;
+  line-height:1.5;
+}
+
+.join-box input{
+  width:100%;
+
+  padding:16px 18px;
+
+  margin-bottom:18px;
+
+  border:none;
+  outline:none;
+
+  border-radius:16px;
+
+  background:rgba(255,255,255,0.08);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  color:white;
+
+  font-size:15px;
+
+  transition:0.3s ease;
+}
+
+.join-box input:focus{
+  border:1px solid rgba(96,165,250,0.8);
+
+  box-shadow:
+    0 0 20px rgba(37,99,235,0.3);
+}
+
+.join-box input::placeholder{
+  color:#cbd5e1;
+}
+
+.join-box button{
+  width:100%;
+
+  margin-top:10px;
+
+  padding:16px;
+
+  border:none;
+
+  border-radius:16px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #7c3aed
+    );
+
+  color:white;
+
+  font-size:16px;
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:0.35s ease;
+}
+
+.join-box button:hover{
+  transform:translateY(-3px) scale(1.01);
+
+  box-shadow:
+    0 12px 30px rgba(37,99,235,0.4);
+}
+
+.join-box button:active{
+  transform:scale(0.98);
+}
