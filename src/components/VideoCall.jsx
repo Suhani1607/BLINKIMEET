@@ -1,25 +1,30 @@
-
-        // const appID="1620272980";
-        // const serverSecret="04004928cd11ebe045f475b815b39d89";
-    import { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { ZegoUIKitPrebuilt } from "@zegocloud/zego-uikit-prebuilt";
 
 function VideoCall({ user }) {
+
   const meetingRef = useRef(null);
 
   useEffect(() => {
-    const appID =1620272980;
-    const serverSecret = "04004928cd11ebe045f475b815b39d89";
 
-    const kitToken = ZegoUIKitPrebuilt.generateKitTokenForTest(
-      appID,
-      serverSecret,
-      user.roomID,
-      user.userID,
-      user.name
+    const appID = Number(
+      import.meta.env.VITE_ZEGO_APP_ID
     );
 
-    const zp = ZegoUIKitPrebuilt.create(kitToken);
+    const serverSecret =
+      import.meta.env.VITE_ZEGO_SERVER_SECRET;
+
+    const kitToken =
+      ZegoUIKitPrebuilt.generateKitTokenForTest(
+        appID,
+        serverSecret,
+        user.roomID,
+        user.userID,
+        user.name
+      );
+
+    const zp =
+      ZegoUIKitPrebuilt.create(kitToken);
 
     zp.joinRoom({
       container: meetingRef.current,
@@ -55,11 +60,13 @@ function VideoCall({ user }) {
 
       scenario: {
         mode: ZegoUIKitPrebuilt.GroupCall,
+
         config: {
-          role: ZegoUIKitPrebuilt.Host,
+          role: "Host",
         },
       },
     });
+
   }, [user]);
 
   return (
