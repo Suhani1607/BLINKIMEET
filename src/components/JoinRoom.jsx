@@ -28,7 +28,7 @@ function JoinRoom({ setUser }) {
         </div>
 
         <h1>
-          BLINKMEET
+          BLINKIMEET
         </h1>
 
         <p className="subtitle">
